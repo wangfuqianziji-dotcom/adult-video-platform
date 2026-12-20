@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成人视频平台</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101114;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#191a20;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:22px;font-weight:bold;color:#ff5470}
+nav{padding:15px;display:flex;gap:20px;
+ overflow:auto;background:#202127}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+main{padding:18px}
+h2{font-size:20px}
+.search{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #555;background:#222;color:white;
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.video{
+ background:#22242b;border-radius:10px;
+ overflow:hidden;padding-bottom:12px;
+}
+.cover{
+ height:110px;background:#343743;
+ display:flex;align-items:center;justify-content:center;
+ font-size:30px;
+}
+.video p{padding:0 10px;font-size:14px}
+footer{text-align:center;padding:30px;color:#999}
+button{
+ background:#ed4965;color:white;border:0;
+ border-radius:8px;padding:12px 20px;
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VIDEO+</div>
+ <span>会员中心</span>
+</header>
+<nav>
+ <a href="#">首页</a>
+ <a href="#categories">视频分类</a>
+ <a href="#latest">最新内容</a>
+ <a href="#about">关于我们</a>
+</nav>
+<main>
+ <h2>欢迎来到视频平台</h2>
+ <input class="search" id="search"
+ placeholder="搜索视频或分类..."
+ oninput="searchVideos()">
+
+ <h2 id="categories">视频分类</h2>
+ <nav>
+  <a href="#latest">全部</a>
+  <a href="#latest">精选</a>
+  <a href="#latest">最新</a>
+ </nav>
+
+ <h2 id="latest">推荐内容</h2>
+ <div class="grid" id="videos">
+  <div class="video">
+   <div class="cover">▶</div>
+   <p>精选视频 01</p>
+  </div>
+  <div class="video">
+   <div class="cover">▶</div>
+   <p>精选视频 02</p>
+  </div>
+  <div class="video">
+   <div class="cover">▶</div>
+   <p>精选视频 03</p>
+  </div>
+  <div class="video">
+   <div class="cover">▶</div>
+   <p>精选视频 04</p>
+  </div>
+ </div>
+ <section id="about">
+  <h2>关于平台</h2>
+  <p>仅面向达到当地法定年龄的用户。
+  内容必须经过年龄、版权及授权审核。</p>
+ </section>
+</main>
+<footer>© 2026 VIDEO+ · 版权所有</footer>
+<script>
+function searchVideos(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.video').forEach(v=>{
+  v.style.display=v.innerText.toLowerCase().includes(q)
+   ?'block':'none';
+ });
+}
+</script>
+</body>
+</html>
